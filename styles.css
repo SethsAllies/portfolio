@@ -1,0 +1,261 @@
+:root {
+  --bg: #0a0f1f;
+  --panel: rgba(255, 255, 255, 0.08);
+  --text: #e7f1ff;
+  --accent: #00d2ff;
+  --card: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1f2c5f, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 1.8rem;
+}
+
+.brand h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: 1.2rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+#themeToggle {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+}
+
+.glass {
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.tag {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.hero h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--accent), #7f4dff);
+  color: white;
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stats-grid article,
+.video-card,
+.roadmap-grid article {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+#subCount,
+#viewCount,
+#hypeMeter,
+#fanRank {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+}
+
+.control-grid {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+input,
+textarea {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.55rem;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+  flex-wrap: wrap;
+}
+
+.filter-btn.active {
+  outline: 2px solid var(--accent);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.video-card h4 {
+  margin-bottom: 0.4rem;
+}
+
+.video-meta {
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+#partyList,
+#fanPosts,
+.quest-list {
+  list-style: none;
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+#partyList li,
+#fanPosts li,
+.quest-list li {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0.55rem;
+}
+
+.quest-list li.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.roadmap-grid {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+}
+
+#toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #111b3d;
+  color: white;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.8rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.25s;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  text-align: center;
+  margin-top: 1rem;
+  opacity: 0.8;
+}
+
+body.light {
+  --bg: #edf4ff;
+  --panel: rgba(255, 255, 255, 0.82);
+  --text: #182345;
+  --card: rgba(14, 33, 80, 0.08);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

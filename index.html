@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KreekCraft Universe | Ultimate Fan Experience</title>
+  <meta name="description" content="A feature-rich KreekCraft fan website with live counters, video explorer, stream planner, fan wall, quests, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand">
+      <span class="brand-logo">⚡</span>
+      <div>
+        <h1>KreekCraft Universe</h1>
+        <p>The Ultimate YouTuber Fan Platform</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#videos">Videos</a>
+      <a href="#stream">Stream Hub</a>
+      <a href="#fan-zone">Fan Zone</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero glass" id="dashboard">
+      <div>
+        <p class="tag">KREEKCRAFT MULTIVERSE</p>
+        <h2>Everything a superfan needs in one place.</h2>
+        <p>Track milestones, discover videos, plan livestream watch parties, complete fan quests, and customize your experience.</p>
+        <div class="hero-actions">
+          <button id="boostHype">Boost Hype Meter</button>
+          <button id="randomFact">Show Random Kreek Fact</button>
+        </div>
+        <p id="factOutput" class="fact-output"></p>
+      </div>
+      <div class="stats-grid">
+        <article><h3>Subscribers</h3><p id="subCount">0</p></article>
+        <article><h3>Total Views</h3><p id="viewCount">0</p></article>
+        <article><h3>Hype Meter</h3><p id="hypeMeter">0%</p></article>
+        <article><h3>Fan Rank</h3><p id="fanRank">Rookie</p></article>
+      </div>
+    </section>
+
+    <section class="controls glass">
+      <h3>Personalization Lab</h3>
+      <div class="control-grid">
+        <label>
+          Accent Color
+          <input type="color" id="accentPicker" value="#00d2ff" />
+        </label>
+        <label>
+          Username
+          <input type="text" id="usernameInput" placeholder="Enter your fan name" maxlength="20" />
+        </label>
+        <label>
+          Notification Interval (sec)
+          <input type="range" id="notifSpeed" min="5" max="30" value="12" />
+        </label>
+        <button id="savePrefs">Save Preferences</button>
+      </div>
+      <p id="welcomeUser"></p>
+    </section>
+
+    <section id="videos" class="glass">
+      <div class="section-title">
+        <h3>Video Explorer</h3>
+        <input id="videoSearch" placeholder="Search title or game..." />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="roblox">Roblox</button>
+        <button class="filter-btn" data-filter="horror">Horror</button>
+        <button class="filter-btn" data-filter="challenge">Challenges</button>
+      </div>
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+
+    <section id="stream" class="glass split">
+      <div>
+        <h3>Stream Hub</h3>
+        <form id="watchPartyForm">
+          <input id="partyDate" type="datetime-local" required />
+          <input id="partyTopic" type="text" placeholder="Watch party topic" required />
+          <button type="submit">Schedule Watch Party</button>
+        </form>
+        <ul id="partyList"></ul>
+      </div>
+      <div>
+        <h3>Countdown to Next Stream</h3>
+        <p id="streamCountdown">Loading...</p>
+        <canvas id="pollChart" width="300" height="180" aria-label="Poll chart"></canvas>
+        <div class="poll-buttons">
+          <button data-game="Roblox">Vote Roblox</button>
+          <button data-game="Horror">Vote Horror</button>
+          <button data-game="Challenges">Vote Challenge</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="fan-zone" class="glass split">
+      <div>
+        <h3>Fan Wall</h3>
+        <form id="fanPostForm">
+          <textarea id="fanMessage" maxlength="180" placeholder="Share your best KreekCraft moment..." required></textarea>
+          <button type="submit">Post to Fan Wall</button>
+        </form>
+        <ul id="fanPosts"></ul>
+      </div>
+      <div>
+        <h3>Daily Fan Quests</h3>
+        <ul id="questList" class="quest-list"></ul>
+        <p>Progress: <span id="questProgress">0/0</span></p>
+      </div>
+    </section>
+
+    <section id="roadmap" class="glass">
+      <h3>Feature Roadmap Tracker</h3>
+      <div class="roadmap-grid">
+        <article><h4>AI Clip Finder</h4><p>Status: Beta</p></article>
+        <article><h4>Community Tournaments</h4><p>Status: Planning</p></article>
+        <article><h4>Merch Drops Radar</h4><p>Status: Live</p></article>
+        <article><h4>Creator Co-op Leaderboards</h4><p>Status: In Development</p></article>
+      </div>
+    </section>
+  </main>
+
+  <aside id="toast"></aside>
+
+  <footer>
+    <p>Made for KreekCraft fans. This is an unofficial fan project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
